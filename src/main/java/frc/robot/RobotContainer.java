@@ -26,9 +26,9 @@ public class RobotContainer {
       new CommandJoystick(1);
   
   private final DriveCommand driveCommand = new DriveCommand(m_swerveDrive, 
-                                                             () -> m_driverController.getRawAxis(1), 
-                                                             () -> m_driverController.getRawAxis(0), 
-                                                             () -> m_driverController.getRawAxis(2));
+                                                             () -> m_driverController.getRawAxis(1) *-1, 
+                                                             () -> m_driverController.getRawAxis(0)*-1, 
+                                                             () -> -m_driverController.getRawAxis(2));
 
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
@@ -47,7 +47,7 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
-    
+
     m_swerveDrive.setDefaultCommand(driveCommand);
     m_driverController.button(3).onTrue(Commands.runOnce(m_swerveDrive::zeroGyro));
   }

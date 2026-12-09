@@ -13,7 +13,7 @@ public class DriveCommand extends Command {
     //Constructor
     public DriveCommand(SwerveDriveSubsystem swerveDrivetrain, DoubleSupplier xSupplier, DoubleSupplier ySupplier, DoubleSupplier thetaSupplier){
         this.swerveDrivetrain = swerveDrivetrain;
-        this.swerveInputStream = SwerveInputStream.of(swerveDrivetrain.getSwerveDrive(), xSupplier, ySupplier).withControllerRotationAxis(thetaSupplier).deadband(.05);
+        this.swerveInputStream = SwerveInputStream.of(swerveDrivetrain.getSwerveDrive(), xSupplier, ySupplier).withControllerRotationAxis(thetaSupplier).deadband(.08);
         addRequirements(swerveDrivetrain); //prevents program from running two commands at once (which would crash the program)
 
     }

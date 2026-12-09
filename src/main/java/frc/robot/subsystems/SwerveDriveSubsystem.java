@@ -17,12 +17,12 @@ import swervelib.SwerveDrive;
 public class SwerveDriveSubsystem extends SubsystemBase
 {
 
-  private SwerveDrive drive;
+  public SwerveDrive drive;
 
   public SwerveDriveSubsystem()
   {
     try{
-      drive = new SwerveParser(new File(Filesystem.getDeployDirectory(), "swerve")).createSwerveDrive(6.7, new Pose2d());
+      drive = new SwerveParser(new File(Filesystem.getDeployDirectory(), "swerve")).createSwerveDrive(3, new Pose2d());
     } catch (IOException e) {
       e.printStackTrace();
     }
@@ -36,10 +36,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
   }
 
   /** Zero the gyro heading. Bind this to a button combo for field recovery. */
-  public Command zeroGyro()
-  {
-    return Commands.runOnce(drive::zeroGyro, this).withName("Zero Gyro");
-  }
+  
 
   public SwerveDrive getSwerveDrive(){
     return drive;
@@ -49,6 +46,11 @@ public class SwerveDriveSubsystem extends SubsystemBase
   public void periodic()
   {
     drive.updateOdometry();
+  }
+
+  
+  public void zeroGyro(){
+    drive.zeroGyro();
   }
 
 }
